@@ -12,10 +12,10 @@ class Solution {
 public:
     bool isPalindrome(ListNode* head) {
         ListNode* temp=head;
-        int cnt=0;
+        
         stack<int> st;
         while(temp!=NULL){
-            cnt++;
+            
             st.push(temp->val);
             temp=temp->next;;
         }
