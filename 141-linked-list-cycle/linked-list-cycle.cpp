@@ -11,18 +11,16 @@ public:
     bool hasCycle(ListNode *head) {
         if(head==NULL || head->next==NULL){
             return false;
-
         }
-        ListNode* slow=head;
-        ListNode* fast=head->next;
-        while(fast!=slow){
-            if(fast->next==NULL || fast->next->next==NULL){
-                return false;
+        map<ListNode*, int> mp;
+        ListNode* temp=head;
+        while(temp!=NULL){
+            if(mp.find(temp)!=mp.end()){
+                return true;
             }
-            slow=slow->next;
-            fast=fast->next->next;
+            mp[temp]=1;
+            temp=temp->next;
         }
-        return true;
-
+        return false;
     }
 };
